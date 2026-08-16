@@ -1,0 +1,88 @@
+.clue {
+  width: min(38vw, 460px);
+  text-align: center;
+  white-space: normal;
+  font-size: clamp(11px, 1.35vw, 17px);
+  line-height: 1.45;
+  letter-spacing: .08em;
+}
+.clueLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle 145px at var(--beam-x) var(--beam-y), #000 0 62%, transparent 78%);
+  mask-image: radial-gradient(circle 145px at var(--beam-x) var(--beam-y), #000 0 62%, transparent 78%);
+}
+.clueLayer.lit { opacity: 1; }
+.clueLayer .clue { opacity: 1; color: #fffde9; text-shadow: 0 0 6px #fff8c8; }
+.clueLayer .clue.found { opacity: .36; }
+.night { background: #000; }
+.loader { display:flex; flex-direction:column; align-items:center; gap:12px; color:#bbb; letter-spacing:.1em; font-size:12px; }
+.loader i { width:28px; height:28px; border:1px solid #333; border-top-color:#ded8b7; border-radius:50%; animation:loaderSpin .8s linear infinite; }
+.loader small { margin-top:0; }
+.cameraError { display:block; margin:18px auto 0; max-width:340px; color:#c18d8d; font-size:12px; font-weight:400; line-height:1.6; }
+@keyframes loaderSpin { to { transform:rotate(360deg); } }
+.night > .glitch, .night > .meadow { position: absolute; inset: 0; z-index: 20; }
+.glitch {
+  background-color: #101010;
+  background-image:
+    radial-gradient(#fff 0 1px, transparent 1.5px),
+    radial-gradient(#888 0 1px, transparent 1.5px),
+    radial-gradient(#ddd 0 1px, transparent 1.5px);
+  background-size: 5px 5px, 7px 7px, 9px 9px;
+  animation: snowShift .09s steps(2) infinite;
+}
+.glitch::before { background: repeating-linear-gradient(0deg, transparent 0 2px, #0008 3px 4px); opacity: .65; }
+.glitch .noise { inset: 0; opacity: .42; animation: snowShift .07s steps(2) infinite; }
+.glitchCopy { position: relative; z-index: 3; padding: 35px 55px; background: #000d; box-shadow: 0 0 60px #000; }
+.glitchCopy h1 { margin: 18px 0 10px; font: 800 clamp(56px,13vw,150px)/.9 Arial; letter-spacing: -.06em; color: #fff; text-shadow: 4px 0 #aaa,-4px 0 #333; }
+.glitchCopy > span { font: 12px "Courier New"; letter-spacing: .45em; }
+.glitchCopy p { color: #aaa; }
+.glitchCopy button { display:block; width:180px; margin:40px auto 0; padding:15px 20px; background:#eee; color:#111; letter-spacing:.12em; }
+@keyframes snowShift { 0%{background-position:0 0,2px 3px,5px 1px} 50%{background-position:3px 2px,0 6px,2px 4px} 100%{background-position:1px 5px,6px 1px,0 7px} }
+@media (max-width: 600px) {
+  .clue { width: 42vw; font-size: 10px; }
+  .clueLayer { -webkit-mask-image: radial-gradient(circle 24vw at var(--beam-x) var(--beam-y), #000 0 62%, transparent 78%); mask-image: radial-gradient(circle 24vw at var(--beam-x) var(--beam-y), #000 0 62%, transparent 78%); }
+}
+
+/* Real CRT failure scene */
+.glitch { display:grid; place-items:center; background:#050505; animation:none; overflow:hidden; }
+.glitch::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center,#292622 0,#080808 56%,#000 80%); opacity:1; }
+.tvStage { position:relative; z-index:2; width:min(88vw,780px); filter:drop-shadow(0 34px 28px #000); }
+.tvShell { position:relative; width:100%; aspect-ratio:690/453; overflow:hidden; }
+.tvPhoto { position:absolute; inset:0; overflow:hidden; }
+.tvPhoto img { position:absolute; left:0; top:-119.4%; width:100%; height:auto; max-width:none; }
+.tvShell .crtScreen { position:absolute; display:block; left:3.25%; top:6.6%; width:74.4% !important; height:81.2%; margin:0 !important; padding:0; overflow:hidden; border:0; border-radius:15% 14% 12% 13%/9% 10% 9% 10%; background:#aaa; color:#f3f0df; box-shadow:inset 0 0 35px #000,inset 0 0 8px #000; }
+.staticNoise { position:absolute; inset:-30%; background-color:#777; background-image:radial-gradient(#fff 0 1px,transparent 1.4px),radial-gradient(#090909 0 1.1px,transparent 1.6px),radial-gradient(#d8d8d8 0 1px,transparent 1.5px); background-size:4px 4px,5px 5px,7px 7px; mix-blend-mode:hard-light; animation:crtSnow .08s steps(2) infinite; }
+.scanlines { position:absolute; inset:0; background:repeating-linear-gradient(0deg,#0005 0 1px,transparent 2px 4px); box-shadow:inset 0 0 70px #000; pointer-events:none; }
+.crtMessage { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-shadow:2px 0 #000,-1px 0 #fff; font-family:"Courier New",monospace; }
+.crtMessage small { font-size:clamp(8px,1.2vw,12px); letter-spacing:.35em; }
+.crtMessage strong { margin-top:8px; font-size:clamp(22px,5vw,56px); letter-spacing:-.06em; line-height:.9; }
+.crtMessage b { margin-top:10px; font-size:clamp(18px,3vw,34px); font-weight:400; }
+.crtMessage span { margin-top:22px; padding:5px 9px; background:#111b; font-size:clamp(7px,1vw,10px); letter-spacing:.12em; }
+@keyframes crtSnow { 0%{transform:translate(0)}25%{transform:translate(3%,-2%)}50%{transform:translate(-4%,3%)}75%{transform:translate(2%,4%)}100%{transform:translate(-2%,-3%)} }
+
+/* Crayon meadow + layered Xiaohei rig */
+.meadow { background:#7fc6ed; isolation:isolate; }
+.meadowArt { position:absolute; inset:-2%; width:104%; height:104%; object-fit:cover; animation:meadowBreathe 12s ease-in-out infinite alternate; }
+.paperGlow { position:absolute; inset:0; box-shadow:inset 0 0 65px #fff8,inset 0 -18vh 80px #70a94322; pointer-events:none; }
+.meadow .arrival { color:#183321; text-shadow:0 1px #fff8; }
+.meadow .arrival span { color:#275b52; }
+@keyframes meadowBreathe { from{transform:scale(1) translate(0)} to{transform:scale(1.025) translate(-.3%,.3%)} }
+.petRig { --look-x:0;--look-y:0; position:absolute; z-index:9; width:166px; height:190px; transform:translate(-50%,-50%); padding:0; border:0; background:transparent; touch-action:none; cursor:grab; filter:drop-shadow(0 12px 8px #28502538); will-change:left,top,transform; transition:transform .36s cubic-bezier(.16,1.4,.3,1),filter .25s; }
+.petRig.held { cursor:grabbing; transform:translate(-50%,-60%) rotate(4deg) scale(1.08); filter:drop-shadow(0 28px 11px #28502542); transition:transform .18s cubic-bezier(.15,1.35,.35,1); }
+.catBody { position:absolute; z-index:2; left:45px; top:94px; width:77px; height:79px; border-radius:48% 48% 42% 42%; background:#0a0909; border:4px solid #332a27; transform-origin:50% 15%; animation:catBreathe 2.8s ease-in-out infinite; }
+.paw { position:absolute; bottom:-2px; width:25px; height:39px; border-radius:50%; background:#0a0909; border:4px solid #332a27; }
+.p1{left:7px}.p2{right:7px}.catTail { position:absolute; z-index:1; right:5px; top:110px; width:85px; height:56px; border:13px solid #0a0909; border-left-color:transparent; border-bottom-color:#0a0909; border-radius:50%; transform-origin:5% 70%; animation:tailSway 2.2s ease-in-out infinite alternate; filter:drop-shadow(0 0 0 #332a27); }
+.catHead { position:absolute; z-index:4; left:26px; top:22px; width:116px; height:108px; border-radius:49% 49% 46% 46%; background:#0a0909; border:5px solid #332a27; transform-origin:50% 82%; transform:rotate(calc(var(--look-x) * 4deg)) translateY(calc(var(--look-y) * 2px)); transition:transform .18s ease-out; }
+.ear { position:absolute; z-index:-1; top:-30px; width:53px; height:61px; background:#0a0909; border:5px solid #332a27; clip-path:polygon(50% 0,100% 100%,0 90%); transform-origin:50% 100%; }
+.ear::after { content:""; position:absolute; inset:13px 12px 8px; background:#a7d6ab; clip-path:polygon(50% 0,100% 100%,0 90%); }
+.e1{left:-6px;transform:rotate(-14deg);animation:earLeft 4.4s ease-in-out infinite}.e2{right:-6px;transform:rotate(14deg);animation:earRight 5.1s ease-in-out infinite}.eye { position:absolute; top:22px; width:49px; height:67px; border-radius:50%; background:#f4f0cf; border:4px solid #332a27; overflow:hidden; transform-origin:center; animation:blink 5.4s infinite; }
+.eye1{left:7px}.eye2{right:7px;animation-delay:.04s}.eye>i { position:absolute; left:50%; top:50%; width:27px; height:50px; border-radius:50%; background:#050505; transform:translate(calc(-50% + var(--look-x) * 5px),calc(-50% + var(--look-y) * 4px)); transition:transform .14s ease-out; }
+.catMouth { position:absolute; left:52px; top:89px; width:13px; height:9px; border-bottom:3px solid #52a8bd; border-radius:50%; opacity:.7; }
+.fur { position:absolute; opacity:0; width:30px; height:25px; background:#0a0909; clip-path:polygon(0 50%,100% 0,76% 100%); }.f1{left:-20px;top:35px}.f2{right:-20px;top:38px;transform:scaleX(-1)}.reaction { position:absolute; right:3px; top:4px; z-index:8; font:bold 28px Georgia;color:#fff7b5;text-shadow:0 2px #4e4a36; animation:reactionPop .5s both; }
+@keyframes catBreathe { 50%{transform:scaleY(1.035) translateY(-2px)} }@keyframes tailSway{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}@keyframes earLeft{0%,88%,100%{transform:rotate(-14deg)}92%{transform:rotate(-28deg)}}@keyframes earRight{0%,70%,100%{transform:rotate(14deg)}74%{transform:rotate(29deg)}}@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.07)}}@keyframes reactionPop{from{opacity:0;transform:scale(.2) translateY(10px)}to{opacity:1;transform:scale(1)}}
+.mood-happy .catHead{transform:rotate(-4deg) translateY(-3px)}.mood-happy .catMouth{width:22px;left:47px;height:12px;border-bottom-width:4px}.mood-happy .catTail{animation-duration:.48s}.mood-sleepy .eye{height:25px;top:55px;border-radius:50% 50% 30% 30%}.mood-sleepy .eye>i{height:14px;width:30px}.mood-sleepy .catHead{transform:rotate(6deg) translateY(5px)}.mood-annoyed .eye{height:39px;top:43px;border-radius:45%}.mood-annoyed .eye1{transform:rotate(12deg)}.mood-annoyed .eye2{transform:rotate(-12deg)}.mood-annoyed .catTail{animation:none;transform:rotate(-16deg)}.mood-sparkle .eye>i{background:radial-gradient(circle at 30% 30%,#fff 0 8%,transparent 9%),radial-gradient(circle at 65% 65%,#fff 0 6%,transparent 7%),#050505}.mood-spooked .fur{opacity:1}.mood-spooked .catHead{animation:spookShake .12s infinite alternate}.mood-spooked .eye{transform:scale(1.08)}.mood-spooked .catTail{animation:spookTail .16s infinite alternate}@keyframes spookShake{to{transform:translateX(2px) rotate(2deg)}}@keyframes spookTail{to{transform:rotate(28deg) scale(1.12)}}
+@media(max-width:600px){.tvStage{width:96vw}.petRig{width:132px;height:155px;transform:translate(-50%,-50%) scale(.82)}.petRig.held{transform:translate(-50%,-60%) rotate(4deg) scale(.9)}.meadow .arrival{left:6vw;top:6vh}.meadow .arrival h1{font-size:clamp(30px,10vw,46px)}}
